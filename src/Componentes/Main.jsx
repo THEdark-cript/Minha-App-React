@@ -1,4 +1,4 @@
-import React from 'react';
+import { useState } from 'react';
 import Card from 'react-bootstrap/Card';
 import Button from 'react-bootstrap/Button';
 import Carousel from 'react-bootstrap/Carousel';
@@ -9,6 +9,12 @@ import top3Data from "../datasets/ies_paraiba_top3.json";
 import './Main.css';
 
 function Main() {
+  const [incremento, setIncremento] = useState(0);
+
+  const incrementarHandleClick = () => {
+    setIncremento(incremento + 1);
+    console.log('clicou no botão! ' + (incremento + 1));
+    };
   return (
     <div className="page-container">
       <Carousel data-bs-theme="white" className="carousel">
@@ -54,6 +60,13 @@ function Main() {
             </Card.Body>
           </Card>
         ))}
+      </div>
+     {/* Botão */}
+      <div className="d-flex flex-column align-items-center mt-4">
+        <p>incremento: {incremento}</p>
+        <Button className="my-button" onClick={incrementarHandleClick}>
+          Adicionar
+        </Button>
       </div>
     </div>
   );
