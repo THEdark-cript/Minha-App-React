@@ -7,14 +7,31 @@ import img2 from '../assets/img2.avif';
 import img3 from '../assets/img3.avif';
 import top3Data from "../datasets/ies_paraiba_top3.json";
 import './Main.css';
+const imagens = [
+  'https://lh5.googleusercontent.com/p/AF1QipMnFjm-0s8HV3rTOivPDJjqbExn1JqTLWDMNAc0=w1080-k-no',
+
+  'https://www.bertioga.sp.gov.br/wp/wp-content/uploads/2024/05/WhatsApp-Image-2024-04-23-at-08.00.19.jpeg',
+
+  'https://tse2.mm.bing.net/th/id/OIP.NPRViv16R55BGvvNQcpP3AHaE8?rs=1&pid=ImgDetMain&o=7&rm=3'
+]
 
 function Main() {
   const [incremento, setIncremento] = useState(0);
+  const [cardsDinamicos, setCardsDinamicos] = useState([]);
 
   const incrementarHandleClick = () => {
     setIncremento(incremento + 1);
     console.log('clicou no botão! ' + (incremento + 1));
     };
+
+    const adicionarCard=() =>{
+      const novoCard ={
+        id : cardsDinamicos.length + 1,
+        img : imagens[cardsDinamicos.length % imagens.length]
+      };
+      setCardsDinamicos([...cardsDinamicos, novoCard]);
+      
+    }
   return (
     <div className="page-container">
       <Carousel data-bs-theme="white" className="carousel">
@@ -61,14 +78,31 @@ function Main() {
           </Card>
         ))}
       </div>
-     {/* Botão */}
+
+       {/*  CARDS DINÂMICOS */}
+      <div className="cards-container mt-4">
+        {cardsDinamicos.map((card) => (
+          <Card style={{ width: '18rem' }} key={card.id}>
+            <Card.Img variant="top" src={card.img} />
+          </Card>
+        ))}
+      </div>
+
+       {/* Botões */}
       <div className="d-flex flex-column align-items-center mt-4">
         <p>incremento: {incremento}</p>
+
         <Button className="my-button" onClick={incrementarHandleClick}>
           Adicionar
         </Button>
+
+        <Button className="my-button mt-3" onClick={adicionarCard}>
+          Adicionar Card Dinâmico
+        </Button>
       </div>
+
     </div>
+  
   );
 }
 
